@@ -1,0 +1,73 @@
+<%# app/views/shared/_navbar.html.erb %>
+<nav class="fixed top-0 left-0 right-0 bg-black/80 backdrop-blur-lg z-50 border-b border-gray-900">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <%= link_to root_path, class: "flex items-center space-x-2" do %>
+        <div class="w-10 h-10 bg-gradient-to-r from-[#FF0050] to-[#00F2EA] rounded-full flex items-center justify-center">
+          <span class="font-bold text-xl">T</span>
+        </div>
+        <span class="text-xl font-bold gradient-text hidden md:block">
+          TikTok Clone
+        </span>
+      <% end %>
+
+      <div class="flex-1 max-w-2xl mx-4">
+        <%= form_with url: search_videos_path, method: :get,
+            class: "relative" do |form| %>
+          <div class="relative">
+            <%= form.text_field :q,
+                placeholder: "Buscar vídeos, usuários, hashtags...",
+                class: "w-full bg-gray-900/50 border border-gray-800 rounded-full py-2 px-4 pl-10 text-sm focus:outline-none focus:border-[#FF0050]" %>
+            <svg class="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500"
+                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <% if user_signed_in? %>
+          <%= link_to new_video_path,
+              class: "md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-[#FF0050] to-[#00F2EA]" do %>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 4v16m8-8H4"/>
+            </svg>
+          <% end %>
+
+          <div class="relative group">
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-transparent group-hover:border-[#FF0050] transition-all-300 cursor-pointer">
+              <%= image_tag current_user.avatar_url,
+                  class: "w-full h-full object-cover",
+                  alt: current_user.username %>
+            </div>
+
+            <div class="absolute right-0 mt-2 w-64 bg-gray-900 border border-gray-800 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all-300">
+              <div class="p-4 border-b border-gray-800">
+                <p class="font-semibold"><%= current_user.username %></p>
+                <p class="text-sm text-gray-400"><%= current_user.email %></p>
+              </div>
+
+              <%= link_to "Meu Perfil", user_path(current_user.username),
+                  class: "block px-4 py-3 hover:bg-gray-800" %>
+              <%= link_to "Criar Vídeo", new_video_path,
+                  class: "block px-4 py-3 hover:bg-gray-800" %>
+              <%= link_to "Configurações", "#",
+                  class: "block px-4 py-3 hover:bg-gray-800" %>
+              <%= link_to "Logout", logout_path,
+                  data: { turbo_method: :delete },
+                  class: "block px-4 py-3 hover:bg-gray-800 text-red-400 border-t border-gray-800" %>
+            </div>
+          </div>
+        <% else %>
+          <%= link_to "Login", login_path,
+              class: "px-4 py-2 rounded-full border border-[#FF0050] text-[#FF0050] hover:bg-[#FF0050] hover:text-white transition-all-300" %>
+          <%= link_to "Cadastrar", signup_path,
+              class: "px-4 py-2 rounded-full bg-gradient-to-r from-[#FF0050] to-[#00F2EA] hover:opacity-90 transition-all-300" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>

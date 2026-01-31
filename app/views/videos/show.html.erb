@@ -1,0 +1,97 @@
+<%# app/views/videos/show.html.erb %>
+<%= turbo_stream_from "video_#{@video.id}_comments" %>
+
+<div class="container mx-auto max-w-4xl px-4 py-8">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Player -->
+    <div class="lg:col-span-2">
+      <div class="bg-gray-900 rounded-2xl overflow-hidden">
+        <video controls autoplay class="w-full aspect-video">
+          <source src="<%= @video.video_url %>" type="video/mp4">
+        </video>
+
+        <div class="p-6">
+          <h1 class="text-2xl font-bold mb-2"><%= @video.title %></h1>
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center space-x-4">
+              <%= link_to user_path(@video.user.username),
+                  class: "flex items-center space-x-3" do %>
+                <div class="w-12 h-12 rounded-full overflow-hidden">
+                  <%= image_tag @video.user.avatar_url,
+                      class: "w-full h-full object-cover",
+                      alt: @video.user.username %>
+                </div>
+                <div>
+                  <div class="font-semibold">@<%= @video.user.username %></div>
+                  <div class="text-sm text-gray-400">
+                    <%= @video.user.followers.count %> seguidores
+                  </div>
+                </div>
+              <% end %>
+
+              <% unless current_user == @video.user %>
+                <%= render "users/follow_button", user: @video.user %>
+              <% end %>
+            </div>
+
+            <div class="flex items-center space-x-4">
+              <%= render "videos/like_button", video: @video %>
+
+              <button class="flex items-center space-x-2 px-4 py-2 rounded-full bg-gray-800 hover:bg-gray-700 transition-all-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                </svg>
+                <span>Compartilhar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-gray-800 rounded-xl p-4 mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold">Descrição</span>
+              <span class="text-sm text-gray-400">
+                <%= @video.views_count %> visualizações •
+                <%= time_ago_in_words(@video.created_at) %> atrás
+              </span>
+            </div>
+            <p class="text-gray-300"><%= @video.description %></p>
+
+            <% if @video.hashtags.any? %>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <% @video.hashtags.each do |hashtag| %>
+                  <%= link_to "##{hashtag.name}", videos_path(hashtag: hashtag.name),
+                      class: "px-3 py-1 rounded-full bg-gray-900 hover:bg-gray-700 transition-all-300 text-sm" %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentários -->
+    <div class="lg:col-span-1">
+      <div class="bg-gray-900 rounded-2xl h-[calc(100vh-8rem)] flex flex-col">
+        <div class="p-4 border-b border-gray-800">
+          <h3 class="font-bold text-lg">
+            Comentários • <span id="video_<%= @video.id %>_comment_count"><%= @video.comments_count %></span>
+          </h3>
+        </div>
+
+        <!-- Formulário -->
+        <% if user_signed_in? %>
+          <div class="p-4 border-b border-gray-800">
+            <%= render "comments/form", video: @video, comment: @comment %>
+          </div>
+        <% end %>
+
+        <!-- Lista -->
+        <div id="comments_for_video_<%= @video.id %>"
+             class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
+          <%= render @comments %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

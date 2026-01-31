@@ -1,0 +1,18 @@
+<%# app/views/videos/feed.html.erb %>
+<div class="relative">
+  <%= turbo_stream_from "videos" %>
+
+  <div id="videos" class="snap-y snap-mandatory h-screen overflow-y-auto">
+    <% @videos.each do |video| %>
+      <%= render "videos/video_card", video: video %>
+    <% end %>
+
+    <% if @videos.next_page %>
+      <div class="snap-start h-screen flex items-center justify-center">
+        <%= link_to "Carregar mais", feed_videos_path(page: @videos.next_page),
+            data: { turbo_frame: "videos" },
+            class: "px-6 py-3 rounded-full bg-gray-900 hover:bg-gray-800 transition-all-300" %>
+      </div>
+    <% end %>
+  </div>
+</div>

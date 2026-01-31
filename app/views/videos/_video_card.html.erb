@@ -1,0 +1,125 @@
+<%# app/views/videos/_video_card.html.erb %>
+<div id="<%= dom_id video %>"
+     class="snap-start w-full h-screen relative overflow-hidden video-container">
+
+  <!-- Background Video -->
+  <div class="absolute inset-0 z-0">
+    <video
+      playsinline
+      webkit-playsinline
+      preload="metadata"
+      loop
+      muted
+      class="w-full h-full object-cover"
+      poster="<%= video.video_preview_url %>"
+      data-controller="video-player"
+      data-action="click->video-player#togglePlay"
+    >
+      <source src="<%= video.video_url %>" type="video/mp4">
+    </video>
+
+    <!-- Overlay gradient -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
+  </div>
+
+  <!-- Video Info (lado direito) -->
+  <div class="absolute right-4 bottom-24 z-10 flex flex-col items-center space-y-4">
+    <!-- Avatar -->
+    <%= link_to user_path(video.user.username),
+        class: "flex flex-col items-center" do %>
+      <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-white">
+        <%= image_tag video.user.avatar_url,
+            class: "w-full h-full object-cover",
+            alt: video.user.username %>
+      </div>
+    <% end %>
+
+    <!-- Like Button -->
+    <div class="flex flex-col items-center">
+      <%= button_to like_video_path(video),
+          method: :post,
+          class: "flex flex-col items-center",
+          form: { data: { turbo_frame: "video_#{video.id}_likes" } } do %>
+        <div class="w-12 h-12 rounded-full bg-gray-900/50 backdrop-blur-sm flex items-center justify-center hover:bg-gray-900/70 transition-all-300">
+          <svg class="w-6 h-6 <%= video.liked_by?(current_user) ? 'text-[#FF0050] fill-[#FF0050]' : 'text-white' %>"
+               fill="<%= video.liked_by?(current_user) ? 'currentColor' : 'none' %>"
+               stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="<%= video.liked_by?(current_user) ? '2' : '1.5' %>"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+        </div>
+      <% end %>
+      <span class="text-xs font-semibold mt-1"><%= video.likes_count %></span>
+    </div>
+
+    <!-- Comment Button -->
+    <%= link_to video_path(video),
+        class: "flex flex-col items-center" do %>
+      <div class="w-12 h-12 rounded-full bg-gray-900/50 backdrop-blur-sm flex items-center justify-center hover:bg-gray-900/70 transition-all-300">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+        </svg>
+      </div>
+      <span class="text-xs font-semibold mt-1"><%= video.comments_count %></span>
+    <% end %>
+
+    <!-- Share Button -->
+    <div class="flex flex-col items-center">
+      <button class="w-12 h-12 rounded-full bg-gray-900/50 backdrop-blur-sm flex items-center justify-center hover:bg-gray-900/70 transition-all-300">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+        </svg>
+      </button>
+      <span class="text-xs font-semibold mt-1"><%= video.shares_count %></span>
+    </div>
+
+    <!-- Music -->
+    <div class="w-12 h-12 rounded-full bg-gray-900/50 backdrop-blur-sm flex items-center justify-center overflow-hidden">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Video Info (lado esquerdo) -->
+  <div class="absolute left-4 bottom-24 z-10 max-w-md">
+    <!-- Username -->
+    <div class="flex items-center space-x-2 mb-3">
+      <%= link_to user_path(video.user.username),
+          class: "flex items-center space-x-2 hover:opacity-80 transition-all-300" do %>
+        <div class="font-semibold text-lg">
+          @<%= video.user.username %>
+        </div>
+      <% end %>
+
+      <% unless current_user == video.user %>
+        <%= render "users/follow_button", user: video.user %>
+      <% end %>
+    </div>
+
+    <!-- Descrição -->
+    <p class="text-sm mb-4 line-clamp-3">
+      <%= video.description %>
+    </p>
+
+    <!-- Hashtags -->
+    <div class="flex flex-wrap gap-2 mb-4">
+      <% video.hashtags.each do |hashtag| %>
+        <%= link_to hashtag.name, videos_path(hashtag: hashtag.name),
+            class: "text-[#00F2EA] hover:underline text-sm font-medium" %>
+      <% end %>
+    </div>
+
+    <!-- Música -->
+    <div class="flex items-center space-x-2">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+      </svg>
+      <span class="text-sm"><%= video.music.presence || "Original Sound" %></span>
+    </div>
+  </div>
+</div>

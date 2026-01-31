@@ -1,0 +1,15 @@
+# .rubocop.yml
+AllCops:
+  TargetRubyVersion: 3.2
+  NewCops: enable
+  Exclude:
+  - 'db/schema.rb'
+  - 'node_modules/**/*'
+  - 'vendor/**/*'
+
+Layout/LineLength:
+  Max: 120
+
+Metrics/BlockLength:
+  Exclude:
+  - 'spec/**/*'

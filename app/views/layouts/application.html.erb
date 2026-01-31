@@ -1,0 +1,62 @@
+<%# app/views/layouts/application.html.erb %>
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <title>TikTok Clone - Rails</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+
+  <style>
+    /* TikTok-like styles */
+    .video-container {
+      aspect-ratio: 9/16;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 2px;
+    }
+
+    /* Hide video controls on mobile */
+    video::-webkit-media-controls {
+      display: none !important;
+    }
+
+    /* Smooth transitions */
+    .transition-all-300 {
+      transition: all 0.3s ease;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(45deg, #FF0050, #00F2EA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-black text-white antialiased overflow-x-hidden">
+  <%= render "shared/navbar" %>
+  <%= render "shared/bottom_nav" %>
+
+  <main class="pt-16 pb-20 md:pb-0">
+    <%= yield %>
+  </main>
+
+  <%= render "shared/flash" %>
+</body>
+</html>

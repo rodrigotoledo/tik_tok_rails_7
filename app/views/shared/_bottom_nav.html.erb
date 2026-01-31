@@ -1,0 +1,57 @@
+<%# app/views/shared/_bottom_nav.html.erb %>
+<% if user_signed_in? %>
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-lg border-t border-gray-900 z-40">
+    <div class="flex items-center justify-around h-16">
+      <%= link_to feed_videos_path,
+          class: "flex flex-col items-center justify-center w-16 h-16" do %>
+        <svg class="w-6 h-6 <%= current_page?(feed_videos_path) ? 'text-[#FF0050]' : 'text-gray-400' %>"
+             fill="<%= current_page?(feed_videos_path) ? 'currentColor' : 'none' %>"
+             stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="<%= current_page?(feed_videos_path) ? '2' : '1.5' %>"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        <span class="text-xs mt-1 <%= current_page?(feed_videos_path) ? 'text-[#FF0050]' : 'text-gray-400' %>">Início</span>
+      <% end %>
+
+      <%= link_to videos_path,
+          class: "flex flex-col items-center justify-center w-16 h-16" do %>
+        <svg class="w-6 h-6 <%= current_page?(videos_path) ? 'text-[#FF0050]' : 'text-gray-400' %>"
+             fill="<%= current_page?(videos_path) ? 'currentColor' : 'none' %>"
+             stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="<%= current_page?(videos_path) ? '2' : '1.5' %>"
+                d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/>
+        </svg>
+        <span class="text-xs mt-1 <%= current_page?(videos_path) ? 'text-[#FF0050]' : 'text-gray-400' %>">Explorar</span>
+      <% end %>
+
+      <div class="relative">
+        <%= link_to new_video_path,
+            class: "flex items-center justify-center w-14 h-14 -mt-6 rounded-full bg-gradient-to-r from-[#FF0050] to-[#00F2EA]" do %>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 4v16m8-8H4"/>
+          </svg>
+        <% end %>
+      </div>
+
+      <%= link_to "#",
+          class: "flex flex-col items-center justify-center w-16 h-16" do %>
+        <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+        </svg>
+        <span class="text-xs mt-1 text-gray-400">Inbox</span>
+      <% end %>
+
+      <%= link_to user_path(current_user.username),
+          class: "flex flex-col items-center justify-center w-16 h-16" do %>
+        <div class="w-6 h-6 rounded-full overflow-hidden">
+          <%= image_tag current_user.avatar_url,
+              class: "w-full h-full object-cover",
+              alt: current_user.username %>
+        </div>
+        <span class="text-xs mt-1 text-gray-400">Perfil</span>
+      <% end %>
+    </div>
+  </nav>
+<% end %>
